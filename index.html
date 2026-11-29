@@ -279,6 +279,13 @@
   .addon-buy{display:flex; align-items:center; gap:16px;}
   .addon-buy .btn{padding:10px 20px; font-size:14px;}
   .addon .amt span{font-size:14px; color:var(--dim); font-weight:500;}
+  .founding{margin:0 auto 22px; max-width:1000px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; justify-content:space-between; padding:22px 26px; border-radius:18px; background:var(--card); border:1px solid var(--green-hi);}
+  .founding .kicker{font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--green-hi);}
+  .founding h4{margin:4px 0 6px; font-family:'Inter Tight', sans-serif; font-size:22px; font-weight:700;}
+  .founding p{margin:0; font-size:14.5px; color:var(--muted); max-width:62ch;}
+  .founding p b{color:var(--text);}
+  .plan .plan-note{margin:-12px 0 20px; font-size:13px; color:var(--dim);}
+  .local{margin:18px 0 0; text-align:center; font-size:14px; color:var(--muted);}
   .fine{margin-top:22px; text-align:center; font-size:13.5px; color:var(--dim);}
   .fine a{color:var(--muted); border-bottom:1px solid var(--line-hi);}
 
@@ -353,7 +360,7 @@
           <a class="btn btn-primary" href="#pricing">Get started <svg width="16" height="16"><use href="#arrow"/></svg></a>
           <a class="btn btn-ghost js-call" href="#"><svg width="16" height="16"><use href="#phone"/></svg>Call our AI</a>
         </div>
-        <p class="sub">Rather type? <a class="js-chat" href="#" target="_blank" rel="noopener">Chat with the live demo</a></p>
+        <p class="sub">Hear it yourself: call <a class="js-call js-phone-text" href="#"></a>. Rather type? <a class="js-chat" href="#" target="_blank" rel="noopener">Chat with the live demo</a></p>
       </div>
 
       <div class="call" aria-label="Example: Kloverin answering a call">
@@ -382,6 +389,7 @@
       <div class="stat"><div class="n">&lt;5<em>s</em></div><p>Text-back on every missed call.</p></div>
       <div class="stat"><div class="n">0</div><p>New apps or hardware to learn.</p></div>
     </div>
+    <p class="local">Built in Prosper, TX. Serving Prosper, Celina, Frisco, McKinney, Little Elm and all of Collin County.</p>
 
     <section id="how">
       <div class="head">
@@ -452,6 +460,14 @@
         <h2>Simple plans. No contracts.</h2>
         <p>Month to month. Cancel anytime. Prices include sales tax.</p>
       </div>
+      <div class="founding">
+        <div>
+          <div class="kicker">Collin County Founding 5</div>
+          <h4>Try it free for 14 days.</h4>
+          <p>For the first five local businesses: a free 14-day pilot, then <b>$197/mo</b> with <b>no setup fee</b>, and that price is locked for 12 months. Only need text-back and website chat? $97/mo. You only keep it if it catches calls you would have missed.</p>
+        </div>
+        <a class="btn btn-primary js-pilot" href="#contact">Start my free pilot</a>
+      </div>
       <div class="plans">
         <div class="plan">
           <div class="name">Starter</div>
@@ -462,6 +478,7 @@
             <li><svg width="16" height="16"><use href="#check"/></svg>Missed-call text-back</li>
             <li><svg width="16" height="16"><use href="#check"/></svg>Leads texted to your phone</li>
           </ul>
+          <p class="plan-note">AI call answering starts on Growth.</p>
           <a class="btn btn-ghost js-plan" data-plan="starter" href="#">Get started</a>
         </div>
         <div class="plan hot">
@@ -614,7 +631,13 @@
   var msg = document.getElementById("cm-msg");
   function openContact(e){ if (e) e.preventDefault(); modal.classList.add("open"); setTimeout(function(){ document.getElementById("cm-name").focus(); }, 50); }
   function closeContact(){ modal.classList.remove("open"); }
-  each(".js-email", function(a){ a.href = "#contact"; a.addEventListener("click", openContact); });
+  each(".js-email", function(a){ a.href = "#contact"; a.addEventListener("click", function(e){ var t = document.getElementById("cm-title"); if (t) t.textContent = "Get in touch"; openContact(e); }); });
+  each(".js-pilot", function(a){ a.href = "#contact"; a.addEventListener("click", function(e){
+    openContact(e);
+    var t = document.getElementById("cm-title"), m = document.getElementById("cm-text");
+    if (t) t.textContent = "Start your free pilot";
+    if (m && !m.value) m.value = "I'd like the free 14-day pilot. My trade and city: ";
+  }); });
   modal.querySelector(".cm-x").addEventListener("click", closeContact);
   modal.addEventListener("click", function(e){ if (e.target === modal) closeContact(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeContact(); });
